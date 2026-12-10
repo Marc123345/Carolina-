@@ -96,30 +96,6 @@ function Ads(p) {
   );
 }
 
-/* 04 — Why you */
-function WhyYou(p) {
-  const rows = [
-    ["“Restore a sound roof instead of replacing it”", "Our ads make the same case to owners: coat it before you replace it."],
-    ["A free, documented roof evaluation in NC and SC", "That evaluation is the offer in the ad. Owners ask for it on the form."],
-    ["Warehouses, manufacturing, churches, schools, retail, self-storage", "Those are the owners and property managers the campaign is aimed at."],
-    ["Greater Charlotte and Florence / Pee Dee, across both Carolinas", "Targeting is drawn around the counties your crews actually reach."],
-  ];
-  return (
-    <Frame {...p} eyebrow="Why you" title="Why this fits East Coast Renewable.">
-      <div className="map-table">
-        <div className="mt-head"><span>From your website</span><span /><span>What the campaign does with it</span></div>
-        {rows.map(([a, b]) => (
-          <div className="mt-row" key={a}>
-            <span className="mt-a">{a}</span>
-            <Arrow />
-            <span className="mt-b">{b}</span>
-          </div>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
 /* 04 — How it works */
 function HowItWorks(p) {
   const steps = [
@@ -401,5 +377,5 @@ function NextSteps({ n, total }) {
   );
 }
 
-const slides = [Cover, Asked, Ads, WhyYou, HowItWorks, Markets, First30, OneJob, Included, Together, SideBySide, Complimentary, Pricing, References, NextSteps];
+const slides = [Cover, Asked, Ads, HowItWorks, Markets, First30, OneJob, Included, Together, SideBySide, Complimentary, Pricing, References, NextSteps];
 export default slides;
