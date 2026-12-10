@@ -66,6 +66,11 @@ function Asked(p) {
           </div>
         ))}
       </div>
+      <div className="total">
+        <span className="total-label">Together</span>
+        <strong>~$3,000 a month</strong>
+        <span className="total-math">$1,500 to us + about $1,500 in ad spend (~$50 a day). All-in for one market.</span>
+      </div>
       <div className="pills">
         <span>Month to month, cancel any time</span>
         <span>Setup takes 48 hours</span>
