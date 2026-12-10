@@ -1,6 +1,7 @@
 // The 14 slides of "RoofCoat Leads for East Coast Renewable", one component each.
 // Edit copy here. To embed something, import Embed and drop it into any slide.
 // import Embed from "./Embed";
+import AdVideo from "./AdVideo";
 
 const Arrow = () => (
   <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
@@ -8,16 +9,22 @@ const Arrow = () => (
   </svg>
 );
 
-const Spark = ({ size = 28 }) => <img src="/img/spark.png" alt="" width={size} height={size} className="spark" />;
+// The RoofCoat Leads logo, as on roofcoatleads.com: the RC roof badge plus the wordmark.
+const Logo = ({ size = 44, className = "" }) => (
+  <span className={`logo ${className}`}>
+    <img src="/img/logo-icon.svg" alt="" width={size} height={size} />
+    <span>RoofCoat <b>Leads</b></span>
+  </span>
+);
 
 function Frame({ n, total, eyebrow, title, children, className = "" }) {
   return (
     <section className={`slide ${className}`}>
-      <p className="eyebrow"><Spark size={22} />{eyebrow}</p>
+      <p className="eyebrow">{eyebrow}</p>
       <h2 className="title">{title}</h2>
       {children}
       <footer className="foot">
-        <span className="brand">RoofCoat Leads</span>
+        <Logo size={30} className="brand" />
         <span className="page">{String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
       </footer>
     </section>
@@ -28,7 +35,7 @@ function Frame({ n, total, eyebrow, title, children, className = "" }) {
 function Cover() {
   return (
     <section className="slide cover" style={{ backgroundImage: "url(/img/cover.jpg)" }}>
-      <div className="cover-logo"><Spark size={44} /><span>RoofCoat Leads</span></div>
+      <Logo size={64} className="cover-logo" />
       <div className="cover-body">
         <h1>Commercial roof restoration inquiries for East Coast Renewable.</h1>
         <p className="lead">Pricing and expectations for North and South Carolina, prepared for Tyler Schimek and Mike Calabrese.</p>
@@ -69,7 +76,22 @@ function Asked(p) {
   );
 }
 
-/* 03 — Why you */
+/* 03 — Video ads */
+function Ads(p) {
+  const ads = [
+    { src: "/ads/ad-1.mp4", poster: "/ads/ad-1.jpg", label: "Is your roof ready for the next season", text: "Extend your roof life by 15+ years for a fraction of replacement cost.", headline: "Is Your Roof Ready for Next Season?", cta: "Get Quote" },
+    { src: "/ads/ad-2.mp4", poster: "/ads/ad-2.jpg", label: "If this was your building", text: "Restore your metal roof for 25% of replacement cost. 20-year warranty.", headline: "Free Roof Coating Inspection", cta: "Book Now" },
+    { src: "/ads/ad-3.mp4", poster: "/ads/ad-3.jpg", label: "Before you replace it", text: "Save 30% on cooling costs. Stop leaks for good. No full replacement needed.", headline: "Coat It Before You Replace It", cta: "Learn More" },
+  ];
+  return (
+    <Frame {...p} eyebrow="What the ads look like" title="Video ads from our roof coating campaigns." className="ads-slide">
+      <div className="ads">{ads.map((a) => <AdVideo key={a.src} {...a} />)}</div>
+      <p className="ads-note"><strong>Run on Facebook, Instagram and YouTube.</strong> Click an ad to play it with sound. These are example ads: the savings and warranty terms are illustrations, and your campaign is written for East Coast Renewable, your coating, your counties and your warranty.</p>
+    </Frame>
+  );
+}
+
+/* 04 — Why you */
 function WhyYou(p) {
   const rows = [
     ["“Restore a sound roof instead of replacing it”", "Our ads make the same case to owners: coat it before you replace it."],
@@ -349,7 +371,7 @@ function NextSteps({ n, total }) {
   ];
   return (
     <section className="slide closing" style={{ backgroundImage: "url(/img/closing.jpg)" }}>
-      <p className="eyebrow"><Spark size={22} />Next steps</p>
+      <p className="eyebrow">Next steps</p>
       <h2 className="title">Four steps to your first inquiries.</h2>
       <div className="closing-grid">
         <ol className="next">
@@ -367,12 +389,12 @@ function NextSteps({ n, total }) {
         </div>
       </div>
       <footer className="foot">
-        <span className="brand">RoofCoat Leads</span>
+        <Logo size={30} className="brand" />
         <span className="page">{String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
       </footer>
     </section>
   );
 }
 
-const slides = [Cover, Asked, WhyYou, HowItWorks, Markets, First30, OneJob, Included, Together, SideBySide, Complimentary, Pricing, References, NextSteps];
+const slides = [Cover, Asked, Ads, WhyYou, HowItWorks, Markets, First30, OneJob, Included, Together, SideBySide, Complimentary, Pricing, References, NextSteps];
 export default slides;

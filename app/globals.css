@@ -39,7 +39,7 @@ ol, ul { list-style: none; }
 .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .title { margin-top: 18px; font-size: 64px; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
 .foot { position: absolute; left: 96px; right: 96px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; font-size: 20px; }
-.foot .brand { font-weight: 700; }
+.foot .brand > span { font-size: 22px; }
 .foot .page { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .note { position: absolute; left: 96px; right: 96px; bottom: 104px; color: var(--muted); font-size: 24px; line-height: 1.45; }
@@ -60,7 +60,7 @@ ol, ul { list-style: none; }
 .cover { padding: 80px 110px; display: flex; flex-direction: column; justify-content: space-between; }
 .cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,9,11,.85) 0%, rgba(9,9,11,.35) 70%, transparent); }
 .cover > * { position: relative; }
-.cover-logo { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 700; }
+.cover-logo > span { font-size: 40px; }
 .cover h1 { font-size: 78px; line-height: 1.04; letter-spacing: -.025em; font-weight: 700; max-width: 1050px; }
 .cover .lead { margin-top: 30px; font-size: 30px; line-height: 1.4; color: var(--body); max-width: 860px; }
 .cover-meta { display: flex; gap: 40px; color: var(--muted); font-size: 24px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 22px; max-width: 860px; }
@@ -164,6 +164,33 @@ ol, ul { list-style: none; }
 .contact .role { color: var(--muted); font-size: 22px; margin-bottom: 14px; }
 .contact a { font-size: 25px; color: var(--body); }
 .contact a:hover { color: var(--gold); }
+
+/* ---------- Logo (as on roofcoatleads.com) ---------- */
+.logo { display: inline-flex; align-items: center; gap: .55em; }
+.logo img { display: block; border-radius: 22%; }
+.logo > span { color: #fff; font-weight: 700; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+.logo b { color: var(--gold); font-weight: 700; }
+
+/* ---------- 03 Video ads: Facebook post frames ---------- */
+.ads-slide .title { font-size: 56px; }
+.ads { display: grid; grid-template-columns: repeat(3, 330px); justify-content: center; gap: 40px; margin-top: 28px; }
+.fbad { background: #fff; color: #050505; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; font-family: system-ui, -apple-system, sans-serif; }
+.fbad-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 6px; }
+.fbad-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); flex: none; }
+.fbad-head strong { display: block; font-size: 15px; }
+.fbad-head span { display: block; font-size: 12px; color: #65676b; }
+.fbad-text { font-size: 14px; line-height: 1.35; padding: 0 14px 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fbad-video { position: relative; }
+.fbad video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #111; }
+.fbad-play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--gold); color: var(--bg); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 26px rgba(0,0,0,.45); }
+.fbad-play svg { width: 28px; height: 28px; margin-left: 4px; }
+.fbad-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fbad-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f0f2f5; padding: 10px 14px; }
+.fbad-link span { display: block; font-size: 11px; color: #65676b; letter-spacing: .02em; }
+.fbad-link strong { display: block; font-size: 14px; line-height: 1.25; }
+.fbad-link em { font-style: normal; font-size: 13px; font-weight: 600; background: #e4e6eb; border-radius: 6px; padding: 6px 11px; white-space: nowrap; }
+.ads-note { position: absolute; left: 96px; right: 96px; bottom: 96px; color: var(--muted); font-size: 19px; line-height: 1.45; }
+.ads-note strong { color: var(--text); }
 
 /* ---------- Embeds ---------- */
 .embed { width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; }
